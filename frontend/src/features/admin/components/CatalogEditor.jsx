@@ -2,25 +2,19 @@ import React, { useEffect, useState } from 'react'
 import { resolveMediaUrl } from '../../../services/api/client.js'
 import ImageDimensions from './ImageDimensions.jsx'
 
-export default function CatalogEditor({ product, busy, onSave, onCancel }) {
+export default function CatalogEditor({ product, busy, onSave, panel }) {
   const catalog = product.catalog || {}
   const [newImages, setNewImages] = useState([])
   useEffect(() => setNewImages([]), [product.id])
   return (
     <form
+      id="admin-product-editor-form"
       className="admin-editor-form catalog-editor"
       onSubmit={(event) => onSave(event, product)}
       key={product.id}
     >
-      <div className="admin-editor-head">
-        <div>
-          <span>صفحه اختصاصی محصول</span>
-          <h3>{product.name}</h3>
-        </div>
-        <button className="button outline" type="button" onClick={onCancel}>
-          بستن
-        </button>
-      </div>
+      <fieldset disabled={busy} hidden={panel !== 'catalog'} className="admin-catalog-panel">
+      <h2>محتوای کاتالوگ</h2>
       <label>
         کاربرد کوتاه روی کارت محصول
         <textarea name="summary" rows="2" maxLength="350" defaultValue={catalog.summary || ''} />
@@ -54,6 +48,9 @@ export default function CatalogEditor({ product, busy, onSave, onCancel }) {
         روش مصرف <small>مطابق اطلاعات تأییدشده محصول</small>
         <textarea name="usage" rows="5" maxLength="10000" defaultValue={catalog.usage || ''} />
       </label>
+      </fieldset>
+      <fieldset disabled={busy} hidden={panel !== 'gallery'} className="admin-catalog-panel">
+      <h2>گالری تصاویر</h2>
       {!!catalog.gallery?.length && (
         <div className="admin-gallery">
           {catalog.gallery.map((url) => (
@@ -91,14 +88,7 @@ export default function CatalogEditor({ product, busy, onSave, onCancel }) {
           ))}
         </ul>
       )}
-      <div className="admin-form-actions">
-        <button className="button primary" disabled={busy}>
-          ذخیره کاتالوگ محصول
-        </button>
-        <button className="button outline" type="button" onClick={onCancel}>
-          انصراف
-        </button>
-      </div>
+      </fieldset>
     </form>
   )
 }

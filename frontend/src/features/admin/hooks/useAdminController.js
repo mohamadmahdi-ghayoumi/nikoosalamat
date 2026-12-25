@@ -25,12 +25,11 @@ export default function useAdminController(showNotice) {
   const [admin, setAdmin] = useState(null)
   const [checking, setChecking] = useState(Boolean(token))
   const [busy, setBusy] = useState(false)
-  const [activeTab, setActiveTab] = useState('products')
+  const [activeTab, setActiveTab] = useState('dashboard')
   const [products, setProducts] = useState([])
   const [pages, setPages] = useState([])
   const [articles, setArticles] = useState([])
   const [editingArticle, setEditingArticle] = useState(null)
-  const [editingCatalog, setEditingCatalog] = useState(null)
   const [editingProduct, setEditingProduct] = useState(null)
 
   const loadAdminData = async (activeToken = token) => {
@@ -97,10 +96,10 @@ export default function useAdminController(showNotice) {
     window.sessionStorage.removeItem('sovara_admin_token')
     setToken('')
     setAdmin(null)
+    setActiveTab('dashboard')
     setProducts([])
     setPages([])
     setArticles([])
-    setEditingCatalog(null)
     setEditingProduct(null)
   }
 
@@ -127,15 +126,14 @@ export default function useAdminController(showNotice) {
           remove_image: data.get('remove_image') === 'on',
         })
         setProducts((items) => items.map((item) => item.id === updated.id ? updated : item))
-        if (editingCatalog?.id === updated.id) setEditingCatalog(updated)
         setEditingProduct(null)
         showNotice('محصول با موفقیت ویرایش شد')
-        return
+        return true
       }
-      await createAdminProduct(token, payload)
-      form.reset()
-      await loadAdminData()
+      const created = await createAdminProduct(token, payload)
+      setProducts((items) => [...items, created])
       showNotice('محصول با موفقیت ثبت شد')
+      return true
     } catch (error) {
       showNotice(error.message)
     } finally {
@@ -145,15 +143,16 @@ export default function useAdminController(showNotice) {
 
   const removeProduct = async (product) => {
     if (!window.confirm(`محصول «${product.name}» حذف شود؟`)) return
+    setBusy(true)
     try {
       await deleteAdminProduct(token, product.id)
       setProducts((items) => items.filter((item) => item.id !== product.id))
       showNotice('محصول حذف شد')
     } catch (error) {
       showNotice(error.message)
+    } finally {
+      setBusy(false)
     }
-    if (editingCatalog?.id === product.id) setEditingCatalog(null)
-    if (editingProduct?.id === product.id) setEditingProduct(null)
   }
 
   const saveCatalog = async (event, product) => {
@@ -187,8 +186,8 @@ export default function useAdminController(showNotice) {
         gallery_data: await Promise.all(files.map(readImageFile)),
       })
       setProducts((items) => items.map((item) => (item.id === updated.id ? updated : item)))
-      setEditingCatalog(null)
       showNotice('کاتالوگ محصول ذخیره شد')
+      return true
     } catch (error) {
       showNotice(error.message)
     } finally {
@@ -245,7 +244,8 @@ export default function useAdminController(showNotice) {
       setEditingArticle(null)
       form.reset()
       await loadAdminData()
-      showNotice(editingArticle ? 'مقاله ویرایش شد' : 'مقاله منتشر شد')
+      showNotice(editingArticle ? 'مقاله ویرایش شد' : payload.published ? 'مقاله منتشر شد' : 'پیش‌نویس مقاله ذخیره شد')
+      return true
     } catch (error) {
       showNotice(error.message)
     } finally {
@@ -276,8 +276,6 @@ export default function useAdminController(showNotice) {
     articles,
     editingArticle,
     setEditingArticle,
-    editingCatalog,
-    setEditingCatalog,
     editingProduct,
     setEditingProduct,
     login,

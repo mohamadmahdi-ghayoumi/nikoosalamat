@@ -15,6 +15,18 @@ import { request } from '../../services/api/client.js'
 import { readImageFile } from '../../utils/files.js'
 
 const RichArticleEditor = lazy(() => import('../../components/ui/RichArticleEditor.jsx'))
+const pageScopes = {
+  about: {
+    label: 'درباره ما',
+    text: /^(?:page\.about\.|copy\.aboutpage\.|about\.|home\.brand\.)/,
+    image: /^(?:page\.about\.|about\.|brand\.pharmucare$)/,
+  },
+  contact: {
+    label: 'ارتباط با ما',
+    text: /^(?:page\.contact\.|copy\.(?:contactdetails|contactform|faqsection)\.)/,
+    image: /^page\.contact\./,
+  },
+}
 const clone = (value) => JSON.parse(JSON.stringify(value))
 const menuData = (items) =>
   items.map(({ label, path, children, activePaths }) => ({
@@ -213,8 +225,9 @@ function ImageControl({
   )
 }
 
-export default function SiteCustomizer({ token, showNotice, onDirtyChange, initialTab = 'content' }) {
+export default function SiteCustomizer({ token, showNotice, onDirtyChange, initialTab = 'content', pageScope }) {
   const site = useSiteConfig()
+  const scope = pageScopes[pageScope]
   const [server, setServer] = useState(null),
     [draft, setDraft] = useState({}),
     [legacy, setLegacy] = useState({})
@@ -227,7 +240,7 @@ export default function SiteCustomizer({ token, showNotice, onDirtyChange, initi
     [search, setSearch] = useState(''),
     [group, setGroup] = useState(''),
     [field, setField] = useState('')
-  const [page, setPage] = useState('home'),
+  const [page, setPage] = useState(pageScope || 'home'),
     [selectedBlock, setSelectedBlock] = useState(''),
     [recovery, setRecovery] = useState(null)
   const [newSlug, setNewSlug] = useState(''),
@@ -396,7 +409,9 @@ export default function SiteCustomizer({ token, showNotice, onDirtyChange, initi
     }
   }
   const allFields = textFields.filter(
-    (item) => !(draft.slides !== undefined && item.field.startsWith('home.hero.')),
+    (item) =>
+      (!scope || scope.text.test(item.field)) &&
+      !(draft.slides !== undefined && item.field.startsWith('home.hero.')),
   )
   const shown = allFields.filter(
     (item) =>
@@ -521,7 +536,7 @@ export default function SiteCustomizer({ token, showNotice, onDirtyChange, initi
         ))}
       </datalist>
       <div className="cms-intro">
-        <h2>مدیریت سایت و ظاهر</h2>
+        <h2>{scope ? `ویرایش ${scope.label}` : 'مدیریت سایت و ظاهر'}</h2>
         <p>
           متن‌ها، تصاویر، منوها و چیدمان را بدون کدنویسی تغییر دهید. «ذخیره پیش‌نویس» سایت زنده را
           عوض نمی‌کند؛ «انتشار» تغییرات را برای همه نمایش می‌دهد.
@@ -833,7 +848,9 @@ export default function SiteCustomizer({ token, showNotice, onDirtyChange, initi
               <>
                 {imageFields
                   .filter(
-                    (item) => !(draft.slides !== undefined && item.group === 'اسلایدهای فعلی'),
+                    (item) =>
+                      (!scope || scope.image.test(item.field)) &&
+                      !(draft.slides !== undefined && item.group === 'اسلایدهای فعلی'),
                   )
                   .map((item) => (
                     <details key={item.field}>

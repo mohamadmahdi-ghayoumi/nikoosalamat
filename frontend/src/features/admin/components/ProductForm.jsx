@@ -1,39 +1,30 @@
-import React, { useEffect, useRef, useState } from 'react'
-import Icon from '../../../components/ui/Icon.jsx'
+import React, { useEffect, useState } from 'react'
 import { productCategories, resolveProductCategory } from '../../products/data/productCategories.js'
 import { resolveMediaUrl } from '../../../services/api/client.js'
 import ImageDimensions from './ImageDimensions.jsx'
 
-export default function ProductForm({ busy, createProduct, product = null, onCancel }) {
-  const formRef = useRef(null)
+export default function ProductForm({ busy, createProduct, product = null }) {
   const [selectedImage, setSelectedImage] = useState(null)
+  const [previewUrl, setPreviewUrl] = useState('')
   useEffect(() => {
-    if (product) formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [product?.id])
+    if (!selectedImage) {
+      setPreviewUrl('')
+      return
+    }
+    const url = URL.createObjectURL(selectedImage)
+    setPreviewUrl(url)
+    return () => URL.revokeObjectURL(url)
+  }, [selectedImage])
   return (
-    <form className="admin-product-form" onSubmit={createProduct} onReset={() => setSelectedImage(null)} ref={formRef}>
-      <div className="form-heading">
-        <span>{product ? 'ویرایش مشخصات محصول' : 'محصول تازه'}</span>
-        <h2>{product ? 'ویرایش محصول' : 'افزودن محصول'}</h2>
-      </div>
+    <form id="admin-product-editor-form" className="admin-product-form admin-details-form"
+      onSubmit={createProduct}>
+      <fieldset className="admin-product-fields admin-surface" disabled={busy}>
+      <h2>اطلاعات محصول</h2>
       <label>
         نام محصول
         <input name="name" type="text" minLength="2" maxLength="120" defaultValue={product?.name || ''} required />
       </label>
       <div className="form-row">
-        <label>
-          شناسه انگلیسی
-          <input
-            name="slug"
-            type="text"
-            dir="ltr"
-            placeholder="hoof-care-oil"
-            maxLength="80"
-            defaultValue={product?.slug || ''}
-            pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
-            required
-          />
-        </label>
         <label>
           دسته‌بندی
           <select name="category" defaultValue={resolveProductCategory(product?.category) || ''} required>
@@ -43,11 +34,20 @@ export default function ProductForm({ busy, createProduct, product = null, onCan
             ))}
           </select>
         </label>
-      </div>
-      <div className="form-row three">
         <label>
           قیمت (تومان)
           <input name="price" type="number" dir="ltr" min="0" max="2000000000" defaultValue={product?.price ?? ''} required />
+        </label>
+      </div>
+      <div className="form-row">
+        <label>
+          نوع بسته‌بندی
+          <select name="shape" defaultValue={product?.shape || 'bottle'}>
+            <option value="bottle">بطری</option>
+            <option value="spray">اسپری</option>
+            <option value="tin">قوطی</option>
+            <option value="jar">کاسه‌ای</option>
+          </select>
         </label>
         <label>
           رنگ نمایشی
@@ -58,26 +58,26 @@ export default function ProductForm({ busy, createProduct, product = null, onCan
             <option value="cream">کرم</option>
           </select>
         </label>
-        <label>
-          نوع بسته‌بندی
-          <select name="shape" defaultValue={product?.shape || 'bottle'}>
-            <option value="bottle">بطری</option>
-            <option value="spray">اسپری</option>
-            <option value="tin">قوطی</option>
-            <option value="jar">کاسه‌ای</option>
-          </select>
-        </label>
       </div>
       <label>
         برچسب <small>(اختیاری)</small>
         <input name="badge" type="text" placeholder="جدید یا پرفروش" maxLength="30" defaultValue={product?.badge || ''} />
       </label>
-      {product?.image_url && (
+      <label>
+        شناسه انگلیسی
+        <input name="slug" type="text" dir="ltr" placeholder="hoof-care-oil" maxLength="80"
+          defaultValue={product?.slug || ''} pattern="[a-z0-9]+(?:-[a-z0-9]+)*" required />
+      </label>
+      </fieldset>
+      <fieldset className="admin-product-media" disabled={busy}>
+      <div className="admin-surface admin-image-card">
+      <h2>تصویر محصول</h2>
+      {(selectedImage || product?.image_url) && (
         <div className="admin-product-image-preview">
-          <img src={resolveMediaUrl(product.image_url)} alt={product.name} />
-          <label className="admin-check danger">
+          <img src={previewUrl || resolveMediaUrl(product?.image_url)} alt={product?.name || 'پیش‌نمایش تصویر محصول'} />
+          {product?.image_url && <label className="admin-check danger">
             <input name="remove_image" type="checkbox" /> حذف تصویر فعلی
-          </label>
+          </label>}
         </div>
       )}
       <label className="admin-file">
@@ -86,15 +86,12 @@ export default function ProductForm({ busy, createProduct, product = null, onCan
         <input name="image" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setSelectedImage(event.target.files?.[0] || null)} />
         <ImageDimensions file={selectedImage} src={!selectedImage ? resolveMediaUrl(product?.image_url) : undefined} />
       </label>
-      <label className="admin-check">
-        <input name="featured" type="checkbox" defaultChecked={product?.featured || false} /> نمایش در محصولات پیشنهادی صفحه اصلی
-      </label>
-      <div className="admin-form-actions">
-        <button className="button primary" type="submit" disabled={busy}>
-          {busy ? 'در حال ذخیره…' : product ? 'ذخیره تغییرات محصول' : 'ثبت محصول'} <Icon name="plus" size={18} />
-        </button>
-        {product && <button className="button outline" type="button" onClick={onCancel} disabled={busy}>انصراف از ویرایش</button>}
       </div>
+      <label className="admin-surface admin-featured-toggle">
+        <span><strong>نمایش در صفحه اصلی</strong><small>محصولات پیشنهادی</small></span>
+        <input name="featured" type="checkbox" role="switch" defaultChecked={product?.featured || false} />
+      </label>
+      </fieldset>
     </form>
   )
 }

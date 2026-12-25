@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { MessageList, messageId, supportRequest } from './supportApi.jsx'
 
-export default function SupportInbox({ token }) {
+export default function SupportInbox({ token, initialConversation = null }) {
   const [status, setStatus] = useState(null)
   const [conversations, setConversations] = useState([])
-  const [selected, setSelected] = useState(null)
+  const [selected, setSelected] = useState(initialConversation)
   const [messages, setMessages] = useState([])
   const [closed, setClosed] = useState(false)
   const [draft, setDraft] = useState('')

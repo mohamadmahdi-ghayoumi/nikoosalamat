@@ -10,7 +10,7 @@ export default function SiteLayout({ currentPath, navigate, cartCount, notice, c
   const isAdmin = currentPath === ADMIN_PATH
   return (
     <div className={`site-shell${isAdmin ? '' : ' site-customized'}`}>
-      <Header currentPath={currentPath} navigate={navigate} cartCount={cartCount} />
+      {!isAdmin && <Header currentPath={currentPath} navigate={navigate} cartCount={cartCount} />}
       {children}
       {!isAdmin && <SocialLinks placement="dock" />}
       {!isAdmin && <Footer navigate={navigate} />}

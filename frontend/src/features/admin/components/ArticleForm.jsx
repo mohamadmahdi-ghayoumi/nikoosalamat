@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react'
 import ArticleSEOChecklist from '../../../components/ui/ArticleSEOChecklist.jsx'
+import ContentBody from '../../../components/ui/ContentBody.jsx'
 import { magazineCategories } from '../../articles/data/magazineCategories.js'
 
 const RichArticleEditor = lazy(() => import('../../../components/ui/RichArticleEditor.jsx'))
@@ -7,11 +8,13 @@ const RichArticleEditor = lazy(() => import('../../../components/ui/RichArticleE
 export default function ArticleForm({
   busy,
   editingArticle,
-  setEditingArticle,
+  onCancel,
   saveArticle,
   token,
 }) {
   const [uploading, setUploading] = useState(false)
+  const [preview, setPreview] = useState(false)
+  const [published, setPublished] = useState(editingArticle?.published ?? true)
   const [title, setTitle] = useState(editingArticle?.title || '')
   const [excerpt, setExcerpt] = useState(editingArticle?.excerpt || '')
   const [body, setBody] = useState(editingArticle?.body || '')
@@ -103,7 +106,8 @@ export default function ArticleForm({
           <input
             name="published"
             type="checkbox"
-            defaultChecked={editingArticle ? editingArticle.published : true}
+            checked={published}
+            onChange={(event) => setPublished(event.target.checked)}
           />{' '}
           نمایش در سایت
         </label>
@@ -115,14 +119,18 @@ export default function ArticleForm({
       </div>
       <div className="admin-form-actions">
         <button className="button primary" type="submit" disabled={busy || uploading}>
-          {editingArticle ? 'ذخیره مقاله' : 'انتشار مقاله'}
+          {editingArticle ? 'ذخیره مقاله' : published ? 'انتشار مقاله' : 'ذخیره پیش‌نویس'}
         </button>
-        {editingArticle && (
-          <button className="button outline" type="button" onClick={() => setEditingArticle(null)}>
+          <button className="button outline" type="button" disabled={busy || uploading} onClick={() => setPreview(!preview)} aria-expanded={preview}>
+            {preview ? 'بستن پیش‌نمایش' : 'پیش‌نمایش'}
+          </button>
+          <button className="button outline" type="button" disabled={busy || uploading} onClick={onCancel}>
             انصراف
           </button>
-        )}
       </div>
+      {preview && <section className="admin-surface admin-overview" aria-label="پیش‌نمایش مقاله">
+        <h2>{title || 'عنوان مقاله'}</h2><p>{excerpt}</p><ContentBody text={body} />
+      </section>}
       <ArticleSEOChecklist title={title} excerpt={excerpt} body={body} />
     </form>
   )

@@ -1,6 +1,23 @@
 import React, { lazy, Suspense, useState } from 'react'
 import { resolveMediaUrl } from '../../../services/api/client.js'
+import ContentBody from '../../../components/ui/ContentBody.jsx'
 const RichArticleEditor = lazy(() => import('../../../components/ui/RichArticleEditor.jsx'))
+
+function SolutionEditor({ body, token, busy, onPending }) {
+  const [previewBody, setPreviewBody] = useState(body)
+  return (
+    <>
+      <Suspense fallback={<p>در حال آماده‌سازی ویرایشگر…</p>}>
+        <RichArticleEditor initialValue={body} label="متن کامل راهکار" token={token}
+          disabled={busy} onPending={onPending} onContentChange={setPreviewBody} />
+      </Suspense>
+      <details className="admin-surface admin-overview">
+        <summary>پیش‌نمایش متن راهکار</summary>
+        <ContentBody text={previewBody} />
+      </details>
+    </>
+  )
+}
 
 export default function PagesManager({ pages, busy, savePage, token, editFooter }) {
   const [selectedId, setSelectedId] = useState('')
@@ -47,9 +64,7 @@ export default function PagesManager({ pages, busy, savePage, token, editFooter 
             خلاصه
             <textarea name="summary" rows="3" defaultValue={page.summary} required />
           </label>
-          <Suspense fallback={<p>در حال آماده‌سازی ویرایشگر…</p>}>
-            <RichArticleEditor initialValue={page.body} label="متن کامل راهکار" token={token} disabled={busy} onPending={setUploading} />
-          </Suspense>
+          <SolutionEditor body={page.body} token={token} busy={busy} onPending={setUploading} />
           <label className="admin-file">
             تصویر شاخص <small>JPG، PNG یا WebP تا ۳ مگابایت</small>
             <input name="image" type="file" accept="image/jpeg,image/png,image/webp" />
