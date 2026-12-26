@@ -27,7 +27,7 @@ export const textFields = [
       `home.hero.${index}.action`,
       'اسلایدهای فعلی',
       `متن دکمه اسلاید ${index + 1}`,
-      index === 0 ? 'محصولات' : slide.action,
+      slide.action,
     ),
   ),
   ...heroSlides.flatMap((slide, index) =>
@@ -36,7 +36,7 @@ export const textFields = [
         `home.hero.${index}.${key}`,
         'اسلایدهای فعلی',
         `${index + 1} — ${key === 'title' ? 'عنوان' : 'توضیح'}`,
-        index === 0 && key === 'title' ? 'برای مزرعه‌تان چه نیاز دارید؟' : slide[key],
+        slide[key],
       ),
     ),
   ),

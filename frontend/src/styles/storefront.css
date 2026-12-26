@@ -6,47 +6,11 @@
 .site-shell:has(.farm-block) {
   background: white;
 }
-.farm-banner,
 .farm-block {
   width: min(92%, 1220px);
   margin: clamp(20px, 3vw, 44px) auto;
   color: #073d16;
 }
-.farm-banner {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: clamp(16px, 3vw, 36px);
-  background: #eaf4df;
-  display: flex;
-  align-items: center;
-  min-height: min(37vw, 475px);
-  padding: 3% 5%;
-}
-.farm-banner img {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 67%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 30% 25%;
-  mask-image: linear-gradient(to right, #000 66%, transparent 94%);
-  z-index: -1;
-}
-.farm-banner > div {
-  width: 39%;
-  display: grid;
-  gap: clamp(9px, 1vw, 16px);
-}
-.farm-banner h1 {
-  font-size: clamp(22px, 4vw, 55px) !important;
-  font-weight: 950;
-  line-height: 1.45;
-  text-wrap: balance;
-  color: inherit;
-  margin: 0 0 0.45em;
-}
-.farm-banner a,
 .farm-more {
   display: flex;
   justify-content: center;
@@ -60,12 +24,10 @@
   line-height: 1.5;
   padding: 0.42em 0.15em;
 }
-.farm-banner a + a,
 .farm-more {
   background: transparent;
   color: #075b20;
 }
-.farm-banner a:hover,
 .farm-more:hover {
   background: #005e20;
   color: white;
@@ -331,21 +293,6 @@
   }
   .support-widget .support-panel {
     height: min(570px, calc(100dvh - 135px));
-  }
-  .farm-banner {
-    width: 98%;
-    min-height: 54vw;
-    padding: 4% 2.8%;
-    margin: 0 auto;
-  }
-  .farm-banner > div {
-    width: 40.5%;
-  }
-  .farm-banner h1 {
-    font-size: 5.7vw !important;
-  }
-  .farm-banner a {
-    font-size: max(12px, 3.8vw);
   }
   .farm-block {
     width: 95%;
