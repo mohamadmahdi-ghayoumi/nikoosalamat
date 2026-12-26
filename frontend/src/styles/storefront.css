@@ -1,0 +1,414 @@
+.mobile-sales,
+.mobile-lookup,
+.mobile-destinations {
+  display: none;
+}
+.site-shell:has(.farm-block) {
+  background: white;
+}
+.farm-banner,
+.farm-block {
+  width: min(92%, 1220px);
+  margin: clamp(20px, 3vw, 44px) auto;
+  color: #073d16;
+}
+.farm-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(16px, 3vw, 36px);
+  background: #eaf4df;
+  display: flex;
+  align-items: center;
+  min-height: min(37vw, 475px);
+  padding: 3% 5%;
+}
+.farm-banner img {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 67%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 25%;
+  mask-image: linear-gradient(to right, #000 66%, transparent 94%);
+  z-index: -1;
+}
+.farm-banner > div {
+  width: 39%;
+  display: grid;
+  gap: clamp(9px, 1vw, 16px);
+}
+.farm-banner h1 {
+  font-size: clamp(22px, 4vw, 55px) !important;
+  font-weight: 950;
+  line-height: 1.45;
+  text-wrap: balance;
+  color: inherit;
+  margin: 0 0 0.45em;
+}
+.farm-banner a,
+.farm-more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #007326;
+  color: white;
+  border: 1.5px solid #007326;
+  border-radius: 0.72em;
+  font-size: clamp(14px, 1.8vw, 22px);
+  font-weight: 850;
+  line-height: 1.5;
+  padding: 0.42em 0.15em;
+}
+.farm-banner a + a,
+.farm-more {
+  background: transparent;
+  color: #075b20;
+}
+.farm-banner a:hover,
+.farm-more:hover {
+  background: #005e20;
+  color: white;
+}
+.farm-block :is(h1, h2) {
+  font-size: clamp(22px, 3vw, 36px) !important;
+  margin: 0 0 0.55em;
+  font-weight: 950;
+  color: inherit;
+  line-height: 1.45;
+}
+.farm-topics,
+.farm-products,
+.farm-filters {
+  display: grid;
+  gap: clamp(7px, 1vw, 16px);
+}
+.farm-topics {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.farm-topics a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f2f7e9;
+  color: inherit;
+  border-radius: 14px;
+  text-align: center;
+  padding: 0 2% 8%;
+  line-height: 1.45;
+  font-size: clamp(13px, 1.3vw, 18px);
+}
+.farm-topics a > span,
+.farm-topics img {
+  width: 85%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin: -2% 0 -7%;
+  background: url(/images/farm-topics.webp) no-repeat;
+  background-size: 400% 200%;
+}
+.farm-topics img {
+  background: none;
+}
+.farm-topics strong,
+.farm-product strong {
+  font-weight: 850;
+}
+.farm-filters {
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 740px;
+  margin-bottom: clamp(12px, 2vw, 24px);
+}
+.farm-filters button {
+  border: 1px solid #ced5cd;
+  background: #f7faef;
+  border-radius: 50px;
+  color: inherit;
+  font-weight: 800;
+  font-size: clamp(13px, 1.45vw, 18px);
+  padding: 5px 0;
+  min-height: 36px;
+  cursor: pointer;
+}
+.farm-filters button[aria-pressed='true'] {
+  color: white;
+  background: #007326;
+  border-color: #007326;
+}
+.farm-products {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 24px);
+}
+.farm-product {
+  border: 1px solid #d0d8d2;
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+  padding: 3% 3% 6%;
+  font-size: clamp(15px, 1.6vw, 22px);
+  line-height: 1.5;
+  color: inherit;
+  background: white;
+}
+.farm-product .product-visual {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1.5;
+  background: white;
+  overflow: hidden;
+  position: relative;
+}
+.farm-product .product-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.farm-product:hover,
+.farm-topics a:hover,
+.farm-filters button:hover {
+  box-shadow: 0 0 0 2px #007326;
+}
+.farm-more {
+  width: fit-content;
+  margin: 22px auto;
+  padding: 0.45em 1.4em;
+  font-size: 16px;
+}
+.farm-empty {
+  background: #f4f8ef;
+  text-align: center;
+  border-radius: 16px;
+  padding: 32px 12px;
+}
+.farm-empty a {
+  text-decoration: underline;
+  color: #007326;
+}
+.farm-toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.farm-toolbar label,
+.farm-toolbar select,
+.mobile-lookup {
+  border-radius: 11px;
+  border: 1px solid #d0d8d2;
+  padding: 8px;
+  align-items: center;
+  color: #344937;
+  background: white;
+  min-width: 0;
+}
+.farm-toolbar label {
+  display: flex;
+  flex: 1;
+  max-width: 400px;
+}
+.farm-toolbar input,
+.mobile-lookup input {
+  background: none;
+  border: none;
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+  padding: 0 6px;
+}
+.farm-toolbar > span {
+  margin-inline-start: auto;
+}
+@media (max-width: 960px) {
+  .site-customized {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .site-header .announcement,
+  .site-header .header-utility,
+  .site-customized .social-links-dock {
+    display: none;
+  }
+  .site-header .navigation-bar,
+  .site-header .header,
+  .site-header {
+    background: white;
+    border: 0;
+    box-shadow: none;
+  }
+  .site-header .navigation-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 95%;
+    gap: 5px;
+    height: clamp(46px, 12vw, 64px);
+    padding: 0;
+    margin: auto;
+  }
+  .site-header .navigation-bar {
+    --navigation-height: clamp(46px, 12vw, 64px);
+  }
+  .site-header .nav {
+    max-height: calc(100dvh - 135px);
+  }
+  .site-header .mobile-menu-button {
+    margin: 0;
+    order: -1;
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 40px;
+    padding: 0;
+    color: #333;
+  }
+  .site-header .mobile-menu-button svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 3;
+  }
+  .site-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: #333;
+  }
+  .site-header .brand-name {
+    display: block;
+    font-weight: 950;
+    font-size: clamp(16px, 4.95vw, 23px);
+  }
+  .site-header .brand-logo {
+    width: clamp(27px, 8vw, 40px);
+    height: auto;
+  }
+  .mobile-sales {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1.5px solid #007326;
+    color: #007326;
+    padding: 2px 10px;
+    border-radius: 9px;
+    font-weight: 850;
+    font-size: 16px;
+  }
+  .mobile-lookup {
+    display: flex;
+    width: 95%;
+    margin: 1px auto 9px;
+    background: #eaf2e4;
+    color: #444;
+    border: 0;
+    padding: 0 8px;
+    min-height: 39px;
+  }
+  .mobile-lookup button {
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
+    width: 36px;
+    height: 38px;
+    color: inherit;
+  }
+  .mobile-lookup input::placeholder {
+    font-weight: 700;
+    color: #535453;
+  }
+  .mobile-destinations {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    inset: auto 0 0;
+    background: white;
+    z-index: 1050;
+    border-top: 1px solid #d7dcd7;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mobile-destinations a {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    color: #333;
+    line-height: 1.5;
+    font-size: 14px;
+    font-weight: 800;
+    height: 60px;
+    gap: 2px;
+  }
+  .mobile-destinations a[aria-current] {
+    color: #007326;
+  }
+  .site-customized .support-widget {
+    bottom: calc(67px + env(safe-area-inset-bottom));
+    inset-inline-end: 6px;
+  }
+  .site-customized .support-widget:not(:has(.support-panel, .support-unread)) {
+    position: static;
+    margin: 16px auto;
+    width: fit-content;
+  }
+  .site-customized:has(.farm-catalog) .mobile-lookup {
+    display: none;
+  }
+  .site-customized:has(.farm-catalog) .site-header {
+    border-bottom: 1px solid #e3ebe3;
+  }
+  .support-widget .support-launcher {
+    min-height: 40px;
+    padding: 9px;
+  }
+  .support-widget .support-panel {
+    height: min(570px, calc(100dvh - 135px));
+  }
+  .farm-topics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .farm-topics a {
+    font-size: clamp(11px, 3.25vw, 19px);
+    border-radius: 10px;
+  }
+  .farm-banner {
+    width: 98%;
+    min-height: 54vw;
+    padding: 4% 2.8%;
+    margin: 0 auto;
+  }
+  .farm-banner > div {
+    width: 40.5%;
+  }
+  .farm-banner h1 {
+    font-size: 5.7vw !important;
+  }
+  .farm-banner a {
+    font-size: max(12px, 3.8vw);
+  }
+  .farm-block {
+    width: 95%;
+    margin: 14px auto 20px;
+  }
+  .farm-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .farm-product {
+    font-size: clamp(14px, 3.8vw, 22px);
+    border-radius: 10px;
+  }
+  .farm-filters {
+    max-width: none;
+  }
+  .farm-toolbar {
+    flex-wrap: wrap;
+  }
+  .farm-toolbar label {
+    flex: 1 0 100%;
+    max-width: none;
+  }
+}

@@ -1,4 +1,10 @@
-import { solutionItems, solutionTopics } from './solutions.js'
+import { solutionItems, solutionTopics, updateSolutionMenuLinks } from './solutions.js'
+
+const productLinks = {
+  '/about#horses': '/products?group=horses',
+  '/about#agriculture': '/products?group=agriculture',
+  '/about#human': '/products?group=human',
+}
 
 export const navigationItems = [
   { label: 'خانه', path: '/' },
@@ -17,9 +23,9 @@ export const navigationItems = [
           { label: 'پاک‌کننده سم فارمیوکِر', path: '/products/6' },
         ],
       },
-      { label: 'اسب', path: '/about#horses' },
-      { label: 'کشاورزی', path: '/about#agriculture' },
-      { label: 'انسانی', path: '/about#human' },
+      { label: 'اسب', path: productLinks['/about#horses'] },
+      { label: 'کشاورزی', path: productLinks['/about#agriculture'] },
+      { label: 'انسانی', path: productLinks['/about#human'] },
     ],
   },
   {
@@ -31,9 +37,7 @@ export const navigationItems = [
     label: 'راهکارها',
     path: '/solutions',
     activePaths: [
-      ...solutionItems.map((item) => item.path),
-      '/pages/farm-disinfection',
-      '/pages/animal-hygiene',
+      ...new Set([...solutionTopics, ...solutionItems].map((item) => item.path)),
     ],
     children: solutionTopics.map(({ label, path }) => ({ label, path })),
   },
@@ -57,3 +61,26 @@ export const navigationItems = [
     ],
   },
 ]
+
+export function siteNavigation(config) {
+  if (!config.navigation) return navigationItems
+  const solutionPaths = navigationItems.find((item) => item.path === '/solutions').activePaths
+  return config.navigation.map((item) => {
+    if (item.path === '/products' && item.children) {
+      return {
+        ...item,
+        children: item.children.map((child) =>
+          Object.hasOwn(productLinks, child.path) ? { ...child, path: productLinks[child.path] } : child,
+        ),
+      }
+    }
+    if (item.path === '/solutions') {
+      return {
+        ...item,
+        activePaths: [...new Set([...(item.activePaths || []), ...solutionPaths])],
+        ...(item.children ? { children: updateSolutionMenuLinks(item.children) } : {}),
+      }
+    }
+    return item
+  })
+}

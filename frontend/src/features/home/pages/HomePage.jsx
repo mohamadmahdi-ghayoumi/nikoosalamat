@@ -11,8 +11,12 @@ import AboutExcerpt from '../components/AboutExcerpt.jsx'
 import HomeTextEditor, { HomeEditingBar } from '../components/HomeTextEditor.jsx'
 import { SiteSections } from '../../site/SiteConfig.jsx'
 
-export default function HomePage({ homeData, navigate, showNotice, onApiOnline }) {
-  const products = homeData?.featured_products ?? fallbackProducts
+export default function HomePage({ catalogProducts, homeData, navigate, showNotice, onApiOnline }) {
+  const catalog = catalogProducts ?? fallbackProducts
+  const featured = new Set(homeData?.featured_products?.map((product) => product.id))
+  const products = [...catalog].sort(
+    (a, b) => Number(featured.has(b.id)) - Number(featured.has(a.id)),
+  )
   const benefits = homeData?.benefits ?? fallbackBenefits
   return (
     <HomeTextEditor showNotice={showNotice}>
@@ -23,9 +27,9 @@ export default function HomePage({ homeData, navigate, showNotice, onApiOnline }
           navigate={navigate}
           builtins={{
             hero: <HeroSlider navigate={navigate} />,
-            benefits: <BenefitsBar benefits={benefits} />,
             categories: <CategoryGrid navigate={navigate} />,
             products: <FeaturedProducts products={products} navigate={navigate} />,
+            benefits: <BenefitsBar benefits={benefits} />,
             about: <AboutExcerpt navigate={navigate} />,
             story: <StorySection navigate={navigate} />,
             newsletter: <NewsletterSection showNotice={showNotice} onApiOnline={onApiOnline} />,

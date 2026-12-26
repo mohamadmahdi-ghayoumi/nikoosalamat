@@ -35,6 +35,26 @@ export default function HeroSlider({ navigate }) {
         : slide,
     )
   }, [config.slides, config.images, custom])
+  if (!custom && !Object.keys(config.images ?? {}).some((key) => key.startsWith('hero.')))
+    return (
+      <section className="farm-banner">
+        <img src="/images/farm-consultation.webp" alt="" fetchPriority="high" />
+        <div>
+          <h1>
+            <EditableText field="hero.0.title">برای مزرعه‌تان چه نیاز دارید؟</EditableText>
+          </h1>
+          <a href="/products" onClick={(event) => navigate(event, '/products')}>
+            <SiteText field="home.hero.0.action">محصولات</SiteText>
+          </a>
+          <a
+            href="/contact#contact-form"
+            onClick={(event) => navigate(event, '/contact#contact-form')}
+          >
+            مشاوره با کارشناس
+          </a>
+        </div>
+      </section>
+    )
   return slides.length ? (
     <HeroPlayback
       key={JSON.stringify(slides)}

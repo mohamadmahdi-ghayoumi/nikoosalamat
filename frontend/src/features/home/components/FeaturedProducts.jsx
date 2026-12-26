@@ -1,37 +1,20 @@
 import React from 'react'
-import Icon from '../../../components/ui/Icon.jsx'
-import ProductCard from '../../products/components/ProductCard.jsx'
+import ProductShelf from '../../products/components/ProductShelf.jsx'
+import useProductFilters from '../../products/hooks/useProductFilters.js'
 import { EditableText } from './HomeTextEditor.jsx'
 import { SiteText } from '../../site/SiteConfig.jsx'
 
 export default function FeaturedProducts({ products, navigate }) {
+  const filters = useProductFilters(products)
   return (
-    <section className="section products-section" id="products">
-      <div className="section-heading center-heading">
-        <div>
-          <span className="eyebrow">
-            <EditableText field="featured.eyebrow">انتخاب تخصصی برای نیاز شما</EditableText>
-          </span>
-          <h2>
-            <EditableText field="featured.title">محصولات</EditableText>{' '}
-            <em>
-              <EditableText field="featured.highlight">پیشنهادی</EditableText>
-            </em>
-          </h2>
-        </div>
-      </div>
-      <div className="product-grid">
-        {products.map((product) => (
-          <ProductCard product={product} navigate={navigate} key={product.id} />
-        ))}
-      </div>
-      <button
-        className="button outline products-cta"
-        onClick={(event) => navigate(event, '/products')}
-      >
-        <SiteText field="home.featured.action">دیدن همه محصولات</SiteText>{' '}
-        <Icon name="arrow" size={18} />
-      </button>
+    <section className="farm-block" id="products">
+      <h2>
+        <EditableText field="featured.title">محصولات</EditableText>
+      </h2>
+      <ProductShelf {...filters} products={filters.visibleProducts} navigate={navigate} compact />
+      <a className="farm-more" href="/products" onClick={(event) => navigate(event, '/products')}>
+        <SiteText field="home.featured.action">دیدن همه محصولات</SiteText> ←
+      </a>
     </section>
   )
 }

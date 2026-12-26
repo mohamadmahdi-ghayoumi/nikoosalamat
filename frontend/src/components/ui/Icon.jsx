@@ -2,15 +2,44 @@ import React from 'react'
 
 const Icon = ({ name, size = 22 }) => {
   const paths = {
+    grid: [3, 14].flatMap((x) =>
+      [3, 14].map((y) => <rect key={x + '-' + y} x={x} y={y} width="7" height="7" rx="1.8" />),
+    ),
     home: <path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z" />,
     document: <path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h8" />,
-    layout: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" /></>,
-    image: <><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8" cy="8" r="1" /><path d="m3 17 5-4 3 2 4-5 6 6" /></>,
-    help: <><circle cx="12" cy="12" r="9" /><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01" /></>,
-    settings: <><circle cx="12" cy="12" r="3" /><path d="m9 3 1 2h4l1-2 4 2-1 2 2 3h2v4h-2l-2 3 1 2-4 2-1-2h-4l-1 2-4-2 1-2-2-3H2v-4h2l2-3-1-2z" /></>,
+    layout: (
+      <>
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 9h18" />
+      </>
+    ),
+    image: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <circle cx="8" cy="8" r="1" />
+        <path d="m3 17 5-4 3 2 4-5 6 6" />
+      </>
+    ),
+    help: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01" />
+      </>
+    ),
+    settings: (
+      <>
+        <circle cx="12" cy="12" r="3" />
+        <path d="m9 3 1 2h4l1-2 4 2-1 2 2 3h2v4h-2l-2 3 1 2-4 2-1-2h-4l-1 2-4-2 1-2-2-3H2v-4h2l2-3-1-2z" />
+      </>
+    ),
     edit: <path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4" />,
     external: <path d="M13 4h7v7m0-7-9 9m7 0v7H4V6h7" />,
-    calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18" /></>,
+    calendar: (
+      <>
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M16 3v4M8 3v4M3 11h18" />
+      </>
+    ),
     play: <path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none" />,
     pause: <path d="M8 5v14M16 5v14" strokeWidth="3" />,
     mail: (

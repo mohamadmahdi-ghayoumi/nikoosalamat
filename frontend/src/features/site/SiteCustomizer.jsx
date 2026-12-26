@@ -9,7 +9,7 @@ import {
   footerMenuItems,
   linkFields,
 } from './siteDefaults.js'
-import { navigationItems } from '../../config/navigation.js'
+import { siteNavigation } from '../../config/navigation.js'
 import { heroSlides } from '../home/data/heroSlides.js'
 import { request } from '../../services/api/client.js'
 import { readImageFile } from '../../utils/files.js'
@@ -1114,7 +1114,7 @@ export default function SiteCustomizer({ token, showNotice, onDirtyChange, initi
               <>
                 <h3>نوار منوی اصلی و زیرمنوها</h3>
                 <MenuEditor
-                  items={draft.navigation ?? navigationItems}
+                  items={siteNavigation(draft)}
                   onChange={(items) => edit((next) => ({ ...next, navigation: menuData(items) }))}
                 />
                 <button

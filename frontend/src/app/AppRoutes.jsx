@@ -1,6 +1,7 @@
 import React from 'react'
 import HomePage from '../features/home/pages/HomePage.jsx'
 import ProductsPage from '../features/products/pages/ProductsPage.jsx'
+import { productGroups } from '../features/products/data/productCategories.js'
 import ProductDetailPage from '../features/products/pages/ProductDetailPage.jsx'
 import ArticlesPage from '../features/articles/pages/ArticlesPage.jsx'
 import ArticlePage from '../features/articles/pages/ArticlePage.jsx'
@@ -43,14 +44,26 @@ export default function AppRoutes({
   if (currentPath === '/')
     return (
       <HomePage
+        catalogProducts={catalogProducts}
         homeData={homeData}
         navigate={navigate}
         showNotice={showNotice}
         onApiOnline={markApiOnline}
       />
     )
-  if (currentPath === '/products')
-    return <ProductsPage products={catalogProducts} navigate={navigate} />
+  if (currentPath === '/products') {
+    const params = new URLSearchParams(currentSearch)
+    const group = params.get('group')
+    return (
+      <ProductsPage
+        key={currentSearch}
+        products={catalogProducts}
+        navigate={navigate}
+        group={Object.hasOwn(productGroups, group) ? productGroups[group] : undefined}
+        requestedCategory={params.get('category')}
+      />
+    )
+  }
   if (/^\/products\/\d+$/.test(currentPath))
     return (
       <ProductDetailPage

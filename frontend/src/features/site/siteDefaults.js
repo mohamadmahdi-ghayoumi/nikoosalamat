@@ -1,6 +1,6 @@
 import generatedFields from './copyFields.json'
 import { socialUrls } from '../../config/socials.js'
-import { solutionTopics } from '../../config/solutions.js'
+import { solutionTopics, updateSolutionMenuLinks } from '../../config/solutions.js'
 import { heroSlides } from '../home/data/heroSlides.js'
 import { categoryImages } from '../home/data/categoryImages.js'
 import { fallbackBenefits } from '../home/data/homeContent.js'
@@ -10,20 +10,24 @@ import { aboutValues } from '../about/data/aboutValues.js'
 const field = (field, group, label, value) => ({ field, group, label, value })
 export const textFields = [
   ...generatedFields,
-  ...categoryImages.map((item, index) => field(`category.caption.${index}`, 'کارت‌های صفحه اصلی', item.label, item.label)),
-  ...solutionTopics.map((item) => field(`solution.topic.${item.id}`, 'راهکارها', item.label, item.label)),
+  ...categoryImages.map((item, index) =>
+    field(`category.caption.${index}`, 'کارت‌های صفحه اصلی', item.label, item.label),
+  ),
+  ...solutionTopics.map((item) =>
+    field(`solution.topic.${item.id}`, 'راهکارها', item.label, item.label),
+  ),
   ...Object.entries({
     'home.about.action': 'ادامه مطلب درباره فارمیوکِر',
     'home.featured.action': 'دیدن همه محصولات',
     'home.newsletter.action': 'عضویت در باشگاه',
-    'home.categories.action': 'همه دسته‌بندی‌ها',
+    'home.categories.action': 'همه راهکارها',
   }).map(([key, value]) => field(key, 'دکمه‌های صفحه اصلی', value, value)),
   ...heroSlides.map((slide, index) =>
     field(
       `home.hero.${index}.action`,
       'اسلایدهای فعلی',
       `متن دکمه اسلاید ${index + 1}`,
-      slide.action,
+      index === 0 ? 'محصولات' : slide.action,
     ),
   ),
   ...heroSlides.flatMap((slide, index) =>
@@ -32,7 +36,7 @@ export const textFields = [
         `home.hero.${index}.${key}`,
         'اسلایدهای فعلی',
         `${index + 1} — ${key === 'title' ? 'عنوان' : 'توضیح'}`,
-        slide[key],
+        index === 0 && key === 'title' ? 'برای مزرعه‌تان چه نیاز دارید؟' : slide[key],
       ),
     ),
   ),
@@ -48,7 +52,7 @@ export const textFields = [
   ),
   ...Object.entries({
     'categories.eyebrow': 'از علم تا مزرعه، با حال نیکو سلامت',
-    'categories.title': 'راهکارهای تخصصی در حوزه‌های مختلف',
+    'categories.title': 'راهکارها',
     'featured.eyebrow': 'انتخاب تخصصی برای نیاز شما',
     'featured.title': 'محصولات',
     'featured.highlight': 'پیشنهادی',
@@ -167,9 +171,9 @@ export const imageFields = [
 export const sectionCatalog = {
   home: [
     ['hero', 'اسلایدر'],
-    ['benefits', 'مزیت‌ها'],
     ['categories', 'دسته‌بندی‌ها'],
-    ['products', 'محصولات پیشنهادی'],
+    ['products', 'محصولات'],
+    ['benefits', 'مزیت‌ها'],
     ['about', 'معرفی فارمیوکر'],
     ['story', 'ویدیو'],
     ['newsletter', 'باشگاه'],
@@ -207,9 +211,18 @@ export function footerMenuItems(config, name) {
     ['ضدعفونی دامداری', '/pages/farm-disinfection'],
     ['بهداشت دام و اسب', '/pages/animal-hygiene'],
   ]
-  if (name === 'solutions' && items?.length === 4 && items.every((item, index) =>
-    item.label === legacy[index][0] && item.path === legacy[index][1] && !item.children?.length)) return footerMenuDefaults.solutions
-  return items ?? (name === 'solutions' ? footerMenuDefaults.solutions : undefined)
+  if (
+    name === 'solutions' &&
+    items?.length === 4 &&
+    items.every(
+      (item, index) =>
+        item.label === legacy[index][0] && item.path === legacy[index][1] && !item.children?.length,
+    )
+  )
+    return footerMenuDefaults.solutions
+  if (name === 'solutions')
+    return items ? updateSolutionMenuLinks(items) : footerMenuDefaults.solutions
+  return items
 }
 export const themeDefaults = {
   primary: '#23763c',

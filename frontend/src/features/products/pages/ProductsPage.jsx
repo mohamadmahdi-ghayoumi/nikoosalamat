@@ -1,58 +1,40 @@
 import React from 'react'
 import Icon from '../../../components/ui/Icon.jsx'
-import PageHero from '../../../components/ui/PageHero.jsx'
-import ProductCard from '../components/ProductCard.jsx'
+import ProductShelf from '../components/ProductShelf.jsx'
 import useProductFilters from '../hooks/useProductFilters.js'
 
-export default function ProductsPage({ products, navigate }) {
+export default function ProductsPage({ products, navigate, group, requestedCategory }) {
+  const filters = useProductFilters(products, requestedCategory, group?.category)
   const { query, setQuery, activeCategory, setActiveCategory, categories, visibleProducts } =
-    useProductFilters(products)
-
+    filters
   return (
-    <main className="inner-page products-page" id="top">
-      <PageHero
-        artwork="products"
-        title="حال نیکو سلامت"
-        description="راهکار های تخصصی به منظور ارتقاء بهره وری دام پروری ، کشاورزی و پرورش اسب"
-      />
-      <section className="section catalog-section">
-        <div className="catalog-toolbar">
-          <div className="catalog-search">
-            <Icon name="search" size={19} />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="جست‌وجو میان محصولات..."
-              aria-label="جست‌وجوی محصولات"
-            />
-          </div>
-          <span>{new Intl.NumberFormat('fa-IR').format(visibleProducts.length)} محصول</span>
-        </div>
-        <div className="filter-tabs" aria-label="فیلتر دسته‌بندی">
-          {categories.map((category) => (
-            <button
-              className={activeCategory === category ? 'active' : ''}
-              onClick={() => setActiveCategory(category)}
-              key={category}
-            >
-              {category}
-            </button>
+    <main className="farm-block farm-catalog" id="top">
+      <h1>محصولات</h1>
+      <div className="farm-toolbar">
+        <label>
+          <Icon name="search" size={19} />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="جستجوی محصول"
+            aria-label="جستجوی محصول"
+          />
+        </label>
+        <select
+          aria-label="دسته‌بندی محصولات"
+          value={activeCategory}
+          onChange={(event) => setActiveCategory(event.target.value)}
+        >
+          {[categories[0], 'دام', ...categories.slice(1)].map((category) => (
+            <option key={category}>{category}</option>
           ))}
-        </div>
-        {visibleProducts.length > 0 ? (
-          <div className="product-grid catalog-grid">
-            {visibleProducts.map((product) => (
-              <ProductCard product={product} navigate={navigate} key={product.id} />
-            ))}
-          </div>
-        ) : (
-          <div className="empty-state">
-            <Icon name="search" size={30} />
-            <h2>محصولی پیدا نشد</h2>
-            <p>عبارت دیگری را جست‌وجو کنید یا فیلتر را تغییر دهید.</p>
-          </div>
-        )}
-      </section>
+        </select>
+        <span aria-live="polite">
+          {new Intl.NumberFormat('fa-IR').format(visibleProducts.length)} محصول
+        </span>
+      </div>
+      <ProductShelf {...filters} products={visibleProducts} navigate={navigate} />
     </main>
   )
 }

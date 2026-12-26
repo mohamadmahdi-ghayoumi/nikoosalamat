@@ -9,7 +9,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import Icon from '../ui/Icon.jsx'
 import useHeaderOffset from '../../hooks/useHeaderOffset.js'
 import useHeaderMenus, { desktopNavigation } from '../../hooks/useHeaderMenus.js'
-import { navigationItems } from '../../config/navigation.js'
+import { siteNavigation } from '../../config/navigation.js'
 import NavigationItem from './NavigationItem.jsx'
 import HeaderSearch from './HeaderSearch.jsx'
 
@@ -126,6 +126,10 @@ export default function Header({ currentPath, navigate, cartCount }) {
               <Icon name={menuOpen ? 'close' : 'menu'} />
             </button>
 
+            <a className="mobile-sales" href={siteLink(config, 'contact.phone', 'tel:09124283834')}>
+              <Icon name="phone" size={18} />
+              فروش
+            </a>
             <nav
               ref={navigationRef}
               id="main-navigation"
@@ -142,7 +146,7 @@ export default function Header({ currentPath, navigate, cartCount }) {
               className={`nav ${menuOpen ? 'is-open' : ''}`}
               aria-label="منوی اصلی"
             >
-              {(config.navigation ?? navigationItems).map((item) => (
+              {siteNavigation(config).map((item) => (
                 <NavigationItem
                   key={item.label}
                   item={item}
@@ -155,6 +159,25 @@ export default function Header({ currentPath, navigate, cartCount }) {
             </nav>
           </div>
         </div>
+        <form
+          className="mobile-lookup"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault()
+            const term = event.currentTarget.elements.q.value.trim()
+            if (term) handleNavigate(event, '/search?q=' + encodeURIComponent(term))
+          }}
+        >
+          <button aria-label="جست‌وجو">
+            <Icon name="search" />
+          </button>
+          <input
+            name="q"
+            type="search"
+            aria-label="جستجوی محصول یا راهکار"
+            placeholder="جستجوی محصول یا راهکار"
+          />
+        </form>
         {searchOpen && (
           <HeaderSearch
             buttonRef={searchButtonRef}

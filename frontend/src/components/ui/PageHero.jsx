@@ -2,7 +2,7 @@ import React from 'react'
 import PageHeaderArtwork from './PageHeaderArtwork.jsx'
 import { SiteText, useSiteConfig, siteMediaUrl } from '../../features/site/SiteConfig.jsx'
 
-export default function PageHero({ eyebrow, title, description, artwork }) {
+export default function PageHero({ eyebrow, title, description, artwork, editableCopy = true }) {
   const { config } = useSiteConfig()
   const prefix = artwork || window.location.pathname.split('/')[1] || 'home'
   const cover = config.images?.[`page.${prefix}.cover`]
@@ -25,14 +25,14 @@ export default function PageHero({ eyebrow, title, description, artwork }) {
       <div className="page-hero-inner">
         {eyebrow && (
           <span className="eyebrow light">
-            <SiteText field={`page.${prefix}.eyebrow`}>{eyebrow}</SiteText>
+            {editableCopy ? <SiteText field={`page.${prefix}.eyebrow`}>{eyebrow}</SiteText> : eyebrow}
           </span>
         )}
         <h1>
-          <SiteText field={`page.${prefix}.title`}>{title}</SiteText>
+          {editableCopy ? <SiteText field={`page.${prefix}.title`}>{title}</SiteText> : title}
         </h1>
         <p>
-          <SiteText field={`page.${prefix}.description`}>{description}</SiteText>
+          {editableCopy ? <SiteText field={`page.${prefix}.description`}>{description}</SiteText> : description}
         </p>
       </div>
     </section>
