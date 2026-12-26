@@ -77,43 +77,11 @@
   color: inherit;
   line-height: 1.45;
 }
-.farm-topics,
+
 .farm-products,
 .farm-filters {
   display: grid;
   gap: clamp(7px, 1vw, 16px);
-}
-.farm-topics {
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-}
-.farm-topics a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: #f2f7e9;
-  color: inherit;
-  border-radius: 14px;
-  text-align: center;
-  padding: 0 2% 8%;
-  line-height: 1.45;
-  font-size: clamp(13px, 1.3vw, 18px);
-}
-.farm-topics a > span,
-.farm-topics img {
-  width: 85%;
-  aspect-ratio: 1;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  margin: -2% 0 -7%;
-  background: url(/images/farm-topics.webp) no-repeat;
-  background-size: 400% 200%;
-}
-.farm-topics img {
-  background: none;
-}
-.farm-topics strong,
-.farm-product strong {
-  font-weight: 850;
 }
 .farm-filters {
   grid-template-columns: repeat(5, 1fr);
@@ -170,10 +138,6 @@
   object-fit: contain;
 }
 .farm-product:hover,
-.farm-topics a:hover,
-.farm-filters button:hover {
-  box-shadow: 0 0 0 2px #007326;
-}
 .farm-more {
   width: fit-content;
   margin: 22px auto;
@@ -367,13 +331,6 @@
   }
   .support-widget .support-panel {
     height: min(570px, calc(100dvh - 135px));
-  }
-  .farm-topics {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .farm-topics a {
-    font-size: clamp(11px, 3.25vw, 19px);
-    border-radius: 10px;
   }
   .farm-banner {
     width: 98%;

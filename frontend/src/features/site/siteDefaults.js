@@ -1,6 +1,6 @@
 import generatedFields from './copyFields.json'
 import { socialUrls } from '../../config/socials.js'
-import { solutionTopics, updateSolutionMenuLinks } from '../../config/solutions.js'
+import { solutionTopics } from '../../config/solutions.js'
 import { heroSlides } from '../home/data/heroSlides.js'
 import { categoryImages } from '../home/data/categoryImages.js'
 import { fallbackBenefits } from '../home/data/homeContent.js'
@@ -20,7 +20,7 @@ export const textFields = [
     'home.about.action': 'ادامه مطلب درباره فارمیوکِر',
     'home.featured.action': 'دیدن همه محصولات',
     'home.newsletter.action': 'عضویت در باشگاه',
-    'home.categories.action': 'همه راهکارها',
+    'home.categories.action': 'همه دسته‌بندی‌ها',
   }).map(([key, value]) => field(key, 'دکمه‌های صفحه اصلی', value, value)),
   ...heroSlides.map((slide, index) =>
     field(
@@ -52,7 +52,7 @@ export const textFields = [
   ),
   ...Object.entries({
     'categories.eyebrow': 'از علم تا مزرعه، با حال نیکو سلامت',
-    'categories.title': 'راهکارها',
+    'categories.title': 'راهکارهای تخصصی در حوزه‌های مختلف',
     'featured.eyebrow': 'انتخاب تخصصی برای نیاز شما',
     'featured.title': 'محصولات',
     'featured.highlight': 'پیشنهادی',
@@ -220,9 +220,7 @@ export function footerMenuItems(config, name) {
     )
   )
     return footerMenuDefaults.solutions
-  if (name === 'solutions')
-    return items ? updateSolutionMenuLinks(items) : footerMenuDefaults.solutions
-  return items
+  return items ?? (name === 'solutions' ? footerMenuDefaults.solutions : undefined)
 }
 export const themeDefaults = {
   primary: '#23763c',

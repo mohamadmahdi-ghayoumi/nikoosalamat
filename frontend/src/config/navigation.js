@@ -1,4 +1,4 @@
-import { solutionItems, solutionTopics, updateSolutionMenuLinks } from './solutions.js'
+import { solutionItems, solutionTopics } from './solutions.js'
 
 const productLinks = {
   '/about#horses': '/products?group=horses',
@@ -37,7 +37,9 @@ export const navigationItems = [
     label: 'راهکارها',
     path: '/solutions',
     activePaths: [
-      ...new Set([...solutionTopics, ...solutionItems].map((item) => item.path)),
+      ...solutionItems.map((item) => item.path),
+      '/pages/farm-disinfection',
+      '/pages/animal-hygiene',
     ],
     children: solutionTopics.map(({ label, path }) => ({ label, path })),
   },
@@ -64,7 +66,6 @@ export const navigationItems = [
 
 export function siteNavigation(config) {
   if (!config.navigation) return navigationItems
-  const solutionPaths = navigationItems.find((item) => item.path === '/solutions').activePaths
   return config.navigation.map((item) => {
     if (item.path === '/products' && item.children) {
       return {
@@ -72,13 +73,6 @@ export function siteNavigation(config) {
         children: item.children.map((child) =>
           Object.hasOwn(productLinks, child.path) ? { ...child, path: productLinks[child.path] } : child,
         ),
-      }
-    }
-    if (item.path === '/solutions') {
-      return {
-        ...item,
-        activePaths: [...new Set([...(item.activePaths || []), ...solutionPaths])],
-        ...(item.children ? { children: updateSolutionMenuLinks(item.children) } : {}),
       }
     }
     return item
